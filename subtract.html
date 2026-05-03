@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subtraction Safari: Math Adventure</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #3d9563;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "1   6   7   8   4   2   5   9   =   +   ×   ÷   ?";
+      position: absolute;
+      top: 5%;
+      left: -10%;
+      width: 120%;
+      font-size: 5rem;
+      font-weight: bold;
+      color: rgba(255,255,255,0.18);
+      letter-spacing: 35px;
+      animation: floatClouds 18s linear infinite alternate;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      display: none;
+    }
+
+    @keyframes jungleSky {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes floatClouds {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(140%);
+      }
+    }
+
+    @keyframes sway {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .floating-math {
+      position: absolute;
+      font-size: 3rem;
+      font-weight: bold;
+      color: rgba(255,255,255,0.22);
+      animation: floatUp 14s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .math1 { left: 8%; top: 75%; animation-delay: 0s; }
+    .math2 { left: 78%; top: 70%; animation-delay: 2s; }
+    .math3 { left: 20%; top: 85%; animation-delay: 4s; }
+    .math4 { left: 62%; top: 82%; animation-delay: 6s; }
+    .math5 { left: 40%; top: 78%; animation-delay: 8s; }
+    .math6 { left: 88%; top: 85%; animation-delay: 10s; }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0px);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-500px);
+        opacity: 0;
+      }
+    }
+
+    .top-banner {
+      width: 100%;
+      max-width: 700px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 25px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 15px;
+      border: 4px solid #ffb703;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .top-banner h1,
+    .top-banner h2 {
+      margin: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 700px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 30px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border: 5px solid #2e8b57;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      color: #ff6b35;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px #fff;
+    }
+
+    h2 {
+      color: #2e8b57;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin: 10px 0;
+      color: #333;
+    }
+
+    input {
+      width: 80%;
+      padding: 15px;
+      border: 3px solid #2e8b57;
+      border-radius: 20px;
+      font-size: 1.1rem;
+      text-align: center;
+      margin: 15px 0;
+      outline: none;
+    }
+
+    button {
+      background: #ffb703;
+      color: #222;
+      border: none;
+      padding: 15px 35px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: 0.3s;
+      box-shadow: 0 6px 0 #d98c00;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .pulse {
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .question {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #1d3557;
+      margin: 20px 0;
+    }
+
+    .status {
+      min-height: 40px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .correct {
+      color: #1b8a3b;
+    }
+
+    .wrong {
+      color: #d62828;
+    }
+
+    .scoreboard {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #264653;
+    }
+
+    .levelup {
+      color: #6a0dad;
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-top: 10px;
+      animation: pulse 1s ease;
+    }
+
+    footer {
+      margin-top: 25px;
+      font-size: 1rem;
+      color: #555;
+      font-style: italic;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      .question {
+        font-size: 2rem;
+      }
+
+      input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-math math1">9 - 4 = ?</div>
+  <div class="floating-math math2">15 - 6 = ?</div>
+  <div class="floating-math math3">22 - 11 = ?</div>
+  <div class="floating-math math4">50 - 25 = ?</div>
+  <div class="floating-math math5">8 - 3 = ?</div>
+  <div class="floating-math math6">14 - 6 = ?</div>
+
+  <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
+
+  <div class="top-banner" id="titleBanner">
+    <h1>🦁 Subtraction Safari: Math Adventure 🌿</h1>
+  </div>
+
+  <div class="top-banner hidden" id="welcomeBanner">
+    <h2 id="welcomeText"></h2>
+  </div>
+
+  <div class="container">
+
+    <!-- Front Page -->
+    <div id="startScreen">
+    
+      
+
+      
+      <p>Select Grade Level</p>
+      <select id="gradeLevel" style="width:80%; padding:15px; border:3px solid #2e8b57; border-radius:20px; font-size:1.1rem; text-align:center; margin:15px 0; outline:none;">
+        <option value="1">Grade 1</option>
+        <option value="2">Grade 2</option>
+        <option value="3">Grade 3</option>
+        <option value="4">Grade 4</option>
+        <option value="5">Grade 5</option>
+        <option value="6">Grade 6</option>
+      </select>
+      <input type="text" id="playerName" placeholder="Your Name Here" />
+
+      <p>Select Number of Levels</p>
+      <select id="manualLevel" style="width:80%; padding:15px; border:3px solid #2e8b57; border-radius:20px; font-size:1.1rem; text-align:center; margin:15px 0; outline:none;">
+        <option value="5">5 Levels</option>
+        <option value="10">10 Levels</option>
+        <option value="15">15 Levels</option>
+        <option value="20">20 Levels</option>
+        <option value="25">25 Levels</option>
+        <option value="30">30 Levels</option>
+      </select>
+      <br>
+      <button class="pulse" onclick="startGame()">PLAY</button>
+      <footer>Created by Clark Monsanto</footer>
+    </div>
+
+    <!-- Game Page -->
+    <div id="gameScreen" class="hidden">
+      
+
+      <div class="scoreboard">
+        <div>⭐ Score: <span id="score">0</span></div>
+        <div>🎯 Level: <span id="level">1</span></div>
+        <div>📝 Question: <span id="questionCount">1</span>/<span id="maxQuestions">5</span></div>
+      </div>
+
+      <div class="question" id="question">5 - 2 = ?</div>
+
+      <input type="number" id="answer" placeholder="Type your answer" />
+      <br>
+      <button onclick="checkAnswer()">Submit Answer</button>
+      <br>
+      <button onclick="goHome()">Back Home</button>
+      <div class="status" id="status"></div>
+      <div class="levelup" id="levelUpMessage"></div>
+
+      <div id="winScreen" class="hidden">
+        <div class="top-banner" style="margin-bottom:20px;">
+          
+        </div>
+        <h2>🎉 Congratulations! 🎉</h2>
+        <p>You completed all levels!</p>
+        <p>You will get a prize from your ate 🏆</p>
+        <img src="https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif" alt="Celebration GIF" style="width:220px; border-radius:20px; margin:20px 0;" />
+        <br>
+        <button onclick="location.reload()">Try Again</button>
+        <button onclick="goHome()">Back Home</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let player = "";
+    let score = 0;
+    let level = 1;
+    let totalQuestions = 0;
+    let completedLevels = 0;
+    let currentAnswer = 0;
+
+    function startGame() {
+      const selectedGrade = parseInt(document.getElementById("gradeLevel").value);
+      level = Math.min(Math.ceil(selectedGrade / 2), 3);
+      const nameInput = document.getElementById("playerName").value.trim();
+
+      if (nameInput === "") {
+        alert("Please enter your name first!");
+        return;
+      }
+
+      player = nameInput;
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("gameScreen").classList.remove("hidden");
+      document.getElementById("titleBanner").classList.add("hidden");
+      document.getElementById("welcomeBanner").classList.remove("hidden");
+      document.getElementById("welcomeText").innerText = `Welcome, ${player}! Let's go on a Math Safari! 🐘`;
+
+      generateQuestion();
+    }
+
+    function getRangeByLevel() {
+      const selectedGrade = parseInt(document.getElementById("gradeLevel").value);
+
+      if (selectedGrade === 1) return [1, 9];
+      if (selectedGrade === 2) return [5, 20];
+      if (selectedGrade === 3) return [10, 50];
+      if (selectedGrade === 4) return [20, 80];
+      if (selectedGrade === 5) return [50, 150];
+      return [100, 300];
+    }
+
+    function generateQuestion() {
+      const [min, max] = getRangeByLevel();
+
+      let num1 = Math.floor(Math.random() * (max - min + 1)) + min;
+      let num2 = Math.floor(Math.random() * (max - min + 1)) + min;
+
+      if (num2 > num1) {
+        [num1, num2] = [num2, num1];
+      }
+
+      currentAnswer = num1 - num2;
+
+      document.getElementById("question").innerText = `${num1} - ${num2} = ?`;
+      document.getElementById("answer").value = "";
+      document.getElementById("answer").focus();
+      document.getElementById("status").innerText = "";
+      document.getElementById("levelUpMessage").innerText = "";
+
+      document.getElementById("score").innerText = score;
+      document.getElementById("level").innerText = level;
+      document.getElementById("questionCount").innerText = Math.min(totalQuestions + 1, parseInt(document.getElementById("manualLevel").value));
+      document.getElementById("maxQuestions").innerText = document.getElementById("manualLevel").value;
+    }
+
+    function goHome() {
+      document.getElementById("gameScreen").classList.add("hidden");
+      document.getElementById("startScreen").classList.remove("hidden");
+      document.getElementById("titleBanner").classList.remove("hidden");
+      document.getElementById("welcomeBanner").classList.add("hidden");
+
+      document.getElementById("question").style.display = "block";
+      document.getElementById("answer").style.display = "block";
+      document.querySelector("button[onclick='checkAnswer()']").style.display = "inline-block";
+      document.getElementById("status").style.display = "block";
+      document.getElementById("winScreen").classList.add("hidden");
+
+      score = 0;
+      totalQuestions = 0;
+      completedLevels = 0;
+      level = 1;
+      document.getElementById("answer").value = "";
+      document.getElementById("status").innerText = "";
+      document.getElementById("levelUpMessage").innerText = "";
+    }
+
+    function checkAnswer() {
+      const userAnswer = parseInt(document.getElementById("answer").value);
+      const status = document.getElementById("status");
+      const levelUpMessage = document.getElementById("levelUpMessage");
+
+      if (isNaN(userAnswer)) {
+        status.className = "status wrong";
+        status.innerText = "Please enter your answer first!";
+        return;
+      }
+
+      if (userAnswer === currentAnswer) {
+        score++;
+        
+        status.className = "status correct";
+        status.innerText = "✅ Correct! Great job!";
+      } else {
+        status.className = "status wrong";
+        status.innerText = "❌ Try again! New question coming!";
+        setTimeout(generateQuestion, 1200);
+        return;
+      }
+
+      totalQuestions++;
+
+      if (score === 5 && level === 1) {
+        completedLevels++;
+        level = 2;
+        levelUpMessage.innerText = "🎉 Level Up! Welcome to Medium Level!";
+      }
+
+      if (score === 10 && level === 2) {
+        completedLevels++;
+        level = 3;
+        levelUpMessage.innerText = "🚀 Level Up! Welcome to Hard Level!";
+      }
+
+      const maxLevelTarget = parseInt(document.getElementById("manualLevel").value);
+
+      if (totalQuestions >= maxLevelTarget || (score >= maxLevelTarget && level === 3)) {
+        completedLevels++;
+        document.getElementById("question").style.display = "none";
+        document.getElementById("answer").style.display = "none";
+        document.querySelector("button[onclick='checkAnswer()']").style.display = "none";
+        document.getElementById("status").style.display = "none";
+        document.getElementById("winScreen").classList.remove("hidden");
+        return;
+      }
+
+      setTimeout(generateQuestion, 1200);
+    }
+  </script>
+</body>
+</html>
